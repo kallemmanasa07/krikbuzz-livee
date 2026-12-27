@@ -1,0 +1,84 @@
+
+.ai-card {
+    background: #ffffff;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ai-card h2 {
+    margin-top: 0;
+}
+
+.ai-card form {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.ai-card input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.ai-card form button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #1769aa;
+    color: white;
+    cursor: pointer;
+}
+
+.ai-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ai-answer {
+    margin-top: 15px;
+    padding: 14px;
+    background: #eaf5ff;
+    border-radius: 8px;
+}
+
+.ai-answer p {
+    margin-bottom: 0;
+}
+
+.ai-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.ai-suggestions button {
+    background: #edf0f4;
+    color: #222;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.ai-note {
+    display: block;
+    margin-top: 15px;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .ai-card form {
+        flex-direction: column;
+    }
+
+    .ai-card form button {
+        width: 100%;
+    }
+}

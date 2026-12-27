@@ -1,0 +1,222 @@
+# KrikBuzz Live – System Architecture
+
+## 1. Overview
+
+KrikBuzz Live is a real-time cricket score synchronization application designed to provide users with live match information, ball-by-ball updates, and leaderboard details.
+
+The application follows a client-server architecture. The React frontend communicates with the Node.js backend through REST APIs and Socket.IO. PostgreSQL stores match information, innings, ball details, and user data.
+
+## 2. Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, HTML, CSS |
+| Backend | Node.js, Express.js |
+| Real-time communication | Socket.IO |
+| Database | PostgreSQL |
+| Authentication | JWT |
+| API communication | REST APIs |
+| Version Control | Git, GitHub |
+
+## 3. System Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[User / Browser] --> B[React Frontend]
+    B --> C[REST API Requests]
+    B <--> D[Socket.IO Client]
+    C --> E[Node.js / Express Server]
+    D <--> F[Socket.IO Server]
+    E --> G[PostgreSQL Database]
+    F --> G
+    G --> E
+    E --> B
+    F --> D
+```
+
+## 4. Main Components
+
+### 4.1 Frontend – React.js
+
+The frontend provides the user interface.
+
+Responsibilities:
+- Display live cricket scores.
+- Show ball-by-ball information.
+- Display match details.
+- Handle user registration and login.
+- Display leaderboard information.
+- Establish Socket.IO connections for real-time updates.
+
+### 4.2 Backend – Node.js and Express.js
+
+The backend handles application logic and API requests.
+
+Responsibilities:
+- Handle user authentication.
+- Provide match information through REST APIs.
+- Process score and ball-related operations.
+- Communicate with the PostgreSQL database.
+- Manage real-time communication using Socket.IO.
+
+### 4.3 Real-Time Communication – Socket.IO
+
+Socket.IO enables instant communication between the server and connected clients.
+
+Workflow:
+1. The client establishes a Socket.IO connection.
+2. The server manages connected clients.
+3. Score updates are processed by the backend.
+4. Updated information is broadcast to relevant connected clients.
+5. The frontend updates the displayed score without refreshing the page.
+
+### 4.4 Database – PostgreSQL
+
+PostgreSQL stores application data in structured tables.
+
+Main tables:
+
+| Table | Purpose |
+|---|---|
+| users | Stores user information |
+| matches | Stores match details |
+| balls | Stores ball-by-ball information |
+| innings | Stores innings information, if implemented separately |
+| leaderboard | Stores leaderboard data, if implemented as a separate table |
+
+## 5. Database Design
+
+### Users
+- id
+- name
+- email
+- password
+
+### Matches
+- id
+- match details
+- team information
+- match status
+
+### Balls
+- id
+- match_id
+- innings
+- seq
+- over_number
+- ball_number
+- batter
+- other ball-related details
+
+### Relationships
+
+- A user can have authentication information.
+- A match can contain multiple innings.
+- An innings can contain multiple ball records.
+- Each ball record belongs to a match.
+
+```mermaid
+erDiagram
+    USERS {
+        bigint id PK
+        varchar name
+        varchar email
+        varchar password
+    }
+
+    MATCHES {
+        varchar id PK
+        varchar status
+    }
+
+    BALLS {
+        bigint id PK
+        varchar match_id FK
+        integer innings
+        integer seq
+        integer over_number
+        integer ball_number
+        varchar batter
+    }
+
+    MATCHES ||--o{ BALLS : contains
+```
+
+*Note: Confirm the actual column names and foreign-key constraints against your PostgreSQL schema.*
+
+## 6. Application Data Flow
+
+### Live Score Flow
+
+1. User opens the application.
+2. React requests match details from the backend.
+3. Express processes the request.
+4. PostgreSQL returns the match information.
+5. Backend sends the response to React.
+6. Socket.IO maintains a real-time connection.
+7. When a score update is received, the server broadcasts the update.
+8. Connected clients display the latest score.
+
+### Authentication Flow
+
+1. User enters registration or login details.
+2. React sends the request to the backend.
+3. Backend validates the credentials.
+4. Passwords are verified using the configured password-hashing mechanism.
+5. JWT is generated after successful authentication.
+6. Protected endpoints validate the JWT.
+
+## 7. API Architecture
+
+The application uses REST APIs for request-response communication.
+
+Example endpoints:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /api/auth/signup | Register user |
+| POST | /api/auth/login | Login user |
+| GET | /api/matches | Retrieve matches |
+| GET | /api/matches/:id | Retrieve match details |
+
+*Adjust these endpoints to match the actual backend implementation.*
+
+## 8. Design Decisions and Trade-offs
+
+### React.js
+Chosen for building reusable UI components and managing dynamic application state.
+
+### Node.js and Express.js
+Chosen for lightweight backend development and handling multiple API requests.
+
+### Socket.IO
+Chosen for real-time, bidirectional communication between clients and the server.
+
+### PostgreSQL
+Chosen for relational data storage, structured queries, and data consistency.
+
+### REST APIs and Socket.IO
+REST APIs are used for retrieving application data, while Socket.IO supports real-time updates.
+
+## 9. Security Considerations
+
+- Store passwords using secure password hashing.
+- Use JWT for authentication.
+- Keep secrets in environment variables.
+- Validate incoming API requests.
+- Protect authenticated endpoints.
+- Never commit `.env` files to GitHub.
+
+## 10. Future Improvements
+
+- Integrate an external live cricket data provider.
+- Add advanced player statistics.
+- Improve real-time match notifications.
+- Add match history and detailed scorecards.
+- Implement improved scalability and monitoring.
+
+## 11. Conclusion
+
+KrikBuzz Live uses React.js, Node.js, Express.js, PostgreSQL, and Socket.IO to provide a real-time cricket score synchronization platform.
+
+The architecture separates frontend presentation, backend processing, database storage, and real-time communication, making the application easier to maintain and extend.
